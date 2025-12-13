@@ -410,234 +410,223 @@
   transform: translateY(0);
 }
 
-/* Output Page Styles */
+/* Output Page Styles - Exact Match to Reference */
 .output-page {
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
-  background-color: #f0f4f8;
+  background-color: #e8ecf0;
   padding-top: var(--header-height);
-  overflow: hidden;
+  padding-bottom: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .output-container {
-  max-width: 1400px;
+  max-width: 1000px;
+  /* Reduced width */
   width: 100%;
-  height: 100%;
-  margin: 0 auto;
-  padding: 20px;
+  padding: 15px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.output-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: center;
-  width: 100%;
-  max-height: calc(100vh - var(--header-height) - 40px);
-}
-
-/* Left Side - Image Section */
-.output-image-section {
-  background: white;
+/* Top Blue Card - Image + Metrics Side by Side */
+.output-top-card {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  height: 100%;
+  /* Reduced padding */
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(59, 113, 243, 0.3);
+  flex-shrink: 0;
+}
+
+.output-image-wrapper {
+  flex-shrink: 0;
+}
+
+.output-food-image {
+  width: 130px;
+  /* Smaller image */
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.output-metrics-text {
+  color: white;
+  flex: 1;
+}
+
+.metrics-header-title {
+  font-size: 15px;
+  /* Smaller font */
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.output-metrics-text p {
+  font-size: 12px;
+  /* Smaller font */
+  line-height: 1.6;
+  margin: 0 0 3px 0;
+}
+
+/* Bottom Section - Sensors Left, Summary Right */
+.output-bottom-section {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 15px;
+}
+
+/* Left: Sensor Cards Column */
+.output-left-sensors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* tighter gap */
+}
+
+.sensor-box {
+  border-radius: 12px;
+  padding: 15px;
+  /* Reduced padding */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  color: white;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.output-image-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.mq135-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
 }
 
-.output-image {
-  width: 100%;
-  max-width: 280px;
-  max-height: 280px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin: 0 auto;
-  display: block;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.mq3-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
 }
 
-.output-image-info {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
-  padding: 18px;
-  color: white;
-}
-
-.output-info-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  opacity: 0.95;
-}
-
-.output-metrics {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.output-metrics p {
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.output-metrics strong {
-  font-weight: 700;
-}
-
-/* Right Side - Sensors Section */
-.output-sensors-section {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.sensor-grid-output {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.sensor-card-output {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.sensor-card-output:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-.sensor-card-output.mq135 {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.sensor-card-output.temperature {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-}
-
-.sensor-card-output.mq3 {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
-}
-
-.sensor-card-output.humidity {
-  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-  color: white;
-}
-
-.sensor-card-output.freshness {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  color: white;
+.freshness-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
   text-align: center;
 }
 
-.sensor-label {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 12px;
+.sensor-label-small {
+  font-size: 10px;
+  /* Smaller label */
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   opacity: 0.9;
+  margin-bottom: 4px;
 }
 
-.sensor-value {
+.sensor-value-big {
+  font-size: 26px;
+  /* Smaller value */
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.sensor-desc-small {
+  font-size: 11px;
+  opacity: 0.9;
+  line-height: 1.2;
+}
+
+.freshness-value {
   font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.sensor-value-large {
-  font-size: 48px;
+  /* Smaller value */
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
-.sensor-desc {
-  font-size: 13px;
-  opacity: 0.85;
-  line-height: 1.4;
-}
-
-/* Summary Box */
-.output-summary-box {
-  background: white;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-.output-summary-box h3 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-text-main);
-  margin-bottom: 8px;
-}
-
-.summary-subtitle {
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 20px;
-}
-
-.summary-details {
+/* Right Section: Temp/Humidity Row + Summary */
+.output-right-section {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.summary-details p {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
+.temp-humidity-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.temp-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
+}
+
+.humidity-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
+}
+
+/* Summary Box - Now Blue to match reference */
+.summary-white-box {
+  background: linear-gradient(135deg, #5b7ff5 0%, #4a6edb 100%);
+  border-radius: 12px;
+  padding: 16px;
+  /* Reduced padding */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex: 1;
+  color: white;
+}
+
+.summary-white-box h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 5px 0;
+}
+
+.summary-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 10px 0;
+}
+
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summary-list p {
+  font-size: 11px;
+  color: white;
+  line-height: 1.5;
   margin: 0;
 }
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-  .output-content {
+  .output-page {
+    height: auto;
+    padding-bottom: 40px;
+  }
+
+  .output-bottom-section {
     grid-template-columns: 1fr;
   }
 
-  .sensor-grid-output {
-    grid-template-columns: repeat(2, 1fr);
+  .output-top-card {
+    flex-direction: column;
+    text-align: center;
   }
 }
 
 @media (max-width: 640px) {
-  .output-main-title {
-    font-size: 28px;
-  }
-
-  .sensor-grid-output {
+  .temp-humidity-row {
     grid-template-columns: 1fr;
-  }
-
-  .output-image-section,
-  .output-summary-box {
-    padding: 20px;
   }
 }
 

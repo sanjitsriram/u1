@@ -1,75 +1,85 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 const Output = () => {
+    const location = useLocation();
+    const uploadedImage = location.state?.imageUrl;
+
     return (
         <section className="output-page">
             <div className="output-container">
-                <h1 className="output-main-title">Output Summary of the Food</h1>
-
-                <div className="output-content">
-                    {/* Left Side - Image Display */}
-                    <div className="output-image-section">
-                        <div className="output-image-card">
+                {/* Top Blue Card - Image + Metrics Side by Side */}
+                <div className="output-top-card">
+                    <div className="output-image-wrapper">
+                        {uploadedImage ? (
                             <img
-                                src="/api/placeholder/300/300"
-                                alt="Fresh Apple"
-                                className="output-image"
+                                src={uploadedImage}
+                                alt="Uploaded Food"
+                                className="output-food-image"
                             />
-                            <div className="output-image-info">
-                                <p className="output-info-title">The output for the image classification model</p>
-                                <div className="output-metrics">
-                                    <p><strong>MQ135:</strong> 102.4 → Normal VOC level for a fresh apple</p>
-                                    <p><strong>MQ3:</strong> 14.8 → Low ethanol emission</p>
-                                    <p><strong>Temperature:</strong> 24.1°C → Within ideal range</p>
-                                    <p><strong>Humidity:</strong> 59% → Optimal for storage</p>
-                                    <p><strong>Final Freshness:</strong> FRESH</p>
-                                    <p><strong>Remaining Shelf Life:</strong> 10-12 days (under proper storage)</p>
-                                </div>
+                        ) : (
+                            <div className="output-food-image" style={{ backgroundColor: '#ddd', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                <span>No Image</span>
                             </div>
+                        )}
+                    </div>
+                    <div className="output-metrics-text">
+                        <h3 className="metrics-header-title">The output for the image classification model</h3>
+                        <p>MQ135: 102.4 → Normal VOC level for a fresh apple</p>
+                        <p>MQ3: 14.8 → Low ethanol emission</p>
+                        <p>Temperature: 24.1°C → Within ideal range</p>
+                        <p>Humidity: 59% → Optimal for storage</p>
+                        <p>Final Freshness: FRESH</p>
+                        <p>Remaining Shelf Life: 10-12 days (under proper storage)</p>
+                    </div>
+                </div>
+
+                {/* Bottom Section - Sensors + Summary */}
+                <div className="output-bottom-section">
+                    {/* Left: Sensor Cards */}
+                    <div className="output-left-sensors">
+                        {/* MQ135 Sensor */}
+                        <div className="sensor-box mq135-box">
+                            <div className="sensor-label-small">MQ135 SENSOR</div>
+                            <div className="sensor-value-big">102.4</div>
+                            <div className="sensor-desc-small">Normal VOC level for a fresh apple</div>
+                        </div>
+
+                        {/* MQ3 Sensor */}
+                        <div className="sensor-box mq3-box">
+                            <div className="sensor-label-small">MQ3 SENSOR</div>
+                            <div className="sensor-value-big">14.8</div>
+                            <div className="sensor-desc-small">Low ethanol emission</div>
+                        </div>
+
+                        {/* Final Freshness */}
+                        <div className="sensor-box freshness-box">
+                            <div className="sensor-label-small">FINAL FRESHNESS</div>
+                            <div className="freshness-value">FRESH</div>
                         </div>
                     </div>
 
-                    {/* Right Side - Sensor Data Cards */}
-                    <div className="output-sensors-section">
-                        <div className="sensor-grid-output">
-                            {/* MQ135 Sensor Card */}
-                            <div className="sensor-card-output mq135">
-                                <h3 className="sensor-label">MQ135 Sensor</h3>
-                                <div className="sensor-value">102.4</div>
-                                <p className="sensor-desc">Normal VOC level for a fresh apple</p>
+                    {/* Right: Temperature, Humidity, Summary */}
+                    <div className="output-right-section">
+                        <div className="temp-humidity-row">
+                            {/* Temperature */}
+                            <div className="sensor-box temp-box">
+                                <div className="sensor-label-small">TEMPERATURE</div>
+                                <div className="sensor-value-big">24.1C</div>
                             </div>
 
-                            {/* Temperature Card */}
-                            <div className="sensor-card-output temperature">
-                                <h3 className="sensor-label">Temperature</h3>
-                                <div className="sensor-value">24.1C</div>
-                            </div>
-
-                            {/* MQ3 Sensor Card */}
-                            <div className="sensor-card-output mq3">
-                                <h3 className="sensor-label">MQ3 Sensor</h3>
-                                <div className="sensor-value">14.8</div>
-                                <p className="sensor-desc">Low ethanol emission</p>
-                            </div>
-
-                            {/* Humidity Card */}
-                            <div className="sensor-card-output humidity">
-                                <h3 className="sensor-label">Humidity</h3>
-                                <div className="sensor-value">59%</div>
-                            </div>
-
-                            {/* Final Freshness Card - Full Width */}
-                            <div className="sensor-card-output freshness">
-                                <h3 className="sensor-label">Final Freshness</h3>
-                                <div className="sensor-value-large">FRESH</div>
+                            {/* Humidity */}
+                            <div className="sensor-box humidity-box">
+                                <div className="sensor-label-small">HUMIDITY</div>
+                                <div className="sensor-value-big">59%</div>
                             </div>
                         </div>
 
                         {/* Summary Box */}
-                        <div className="output-summary-box">
+                        <div className="summary-white-box">
                             <h3>Output Summary of the Food</h3>
-                            <p className="summary-subtitle">The output for the image classification model</p>
-                            <div className="summary-details">
+                            <p className="summary-sub">The output for the image classification model</p>
+                            <div className="summary-list">
                                 <p>MQ135: 102.4 → Normal VOC level for a fresh apple</p>
                                 <p>MQ3: 14.8 → Low ethanol emission</p>
                                 <p>Temperature: 24.1°C → Within ideal range</p>
