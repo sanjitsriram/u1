@@ -8,7 +8,7 @@ echo.
 
 REM Start Backend in a new window
 echo [1/2] Starting Backend Server...
-start "IntelliFresh Backend" cmd /k "cd /d %~dp0backend && (if not exist venv (echo Creating virtual environment... && python -m venv venv)) && call venv\Scripts\activate && echo Installing dependencies... && pip install -q -r requirements.txt && echo. && echo ╔══════════════════════════════════════════════════════════════╗ && echo ║  Backend Server Running on http://localhost:8000             ║ && echo ║  API Docs: http://localhost:8000/docs                        ║ && echo ║  Keep this window open!                                      ║ && echo ╚══════════════════════════════════════════════════════════════╝ && echo. && python main.py"
+start "IntelliFresh Backend" cmd /k "cd /d %~dp0backend && (if not exist venv (echo Creating virtual environment... && python -m venv venv)) && call venv\Scripts\activate && python check_dependencies.py && if errorlevel 1 (pip install -q -r requirements.txt) && echo. && echo ╔══════════════════════════════════════════════════════════════╗ && echo ║  Backend Server Running on http://localhost:8000             ║ && echo ║  API Docs: http://localhost:8000/docs                        ║ && echo ║  Keep this window open!                                      ║ && echo ╚══════════════════════════════════════════════════════════════╝ && echo. && python main.py"
 
 REM Wait a bit for backend to start
 echo Waiting for backend to initialize...

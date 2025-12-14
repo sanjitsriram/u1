@@ -29,8 +29,11 @@ start_backend() {
     echo "Activating virtual environment..."
     source venv/bin/activate
     
-    echo "Installing/updating dependencies..."
-    pip install -q -r requirements.txt
+    python check_dependencies.py
+    if [ $? -ne 0 ]; then
+        pip install -q -r requirements.txt
+        echo ""
+    fi
     
     echo ""
     echo "✅ Backend Ready!"

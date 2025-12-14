@@ -29,8 +29,11 @@ if (-not (Test-Path 'venv')) {
 Write-Host 'Activating virtual environment...' -ForegroundColor Yellow
 .\venv\Scripts\Activate.ps1
 
-Write-Host 'Installing/updating dependencies...' -ForegroundColor Yellow
-pip install -q -r requirements.txt
+python check_dependencies.py
+if ($LASTEXITCODE -ne 0) {
+    pip install -q -r requirements.txt
+    Write-Host ''
+}
 
 Write-Host ''
 Write-Host '✅ Backend Ready!' -ForegroundColor Green

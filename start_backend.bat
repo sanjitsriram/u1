@@ -18,8 +18,11 @@ echo Activating virtual environment...
 call venv\Scripts\activate
 
 echo.
-echo Installing/Updating dependencies...
-pip install -r requirements.txt
+python check_dependencies.py
+if %errorlevel% neq 0 (
+    pip install -r requirements.txt
+    echo.
+)
 
 echo.
 echo ========================================
