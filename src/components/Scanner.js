@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 const Scanner = () => {
     const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedFruit, setSelectedFruit] = useState('apple');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const handleImageChange = (e) => {
@@ -12,16 +14,45 @@ const Scanner = () => {
         }
     };
 
-    const handleOkClick = () => {
+    const handleOkClick = async () => {
         if (selectedImage) {
-            // Convert image to data URL and navigate to output page
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                navigate('/output', {
-                    state: { imageUrl: reader.result }
+            setLoading(true);
+            try {
+                // Create FormData to send image and fruit type to backend
+                const formData = new FormData();
+                formData.append('image', selectedImage);
+                formData.append('fruit', selectedFruit);
+                
+                // Send request to FastAPI backend
+                const response = await fetch('http://localhost:8000/api/analyze', {
+                    method: 'POST',
+                    body: formData,
                 });
-            };
-            reader.readAsDataURL(selectedImage);
+                
+                if (!response.ok) {
+                    throw new Error('Backend request failed');
+                }
+                
+                const data = await response.json();
+                
+                // Convert image to data URL for display
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    navigate('/output', {
+                        state: { 
+                            imageUrl: reader.result,
+                            analysisData: data
+                        }
+                    });
+                };
+                reader.readAsDataURL(selectedImage);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error connecting to backend. Make sure the FastAPI server is running on port 8000.');
+            } finally {
+                setLoading(false);
+            }
         } else {
             alert('Please upload an image first!');
         }
@@ -66,11 +97,48 @@ const Scanner = () => {
                     <p className="selected-file-name">{selectedImage.name}</p>
                 )}
 
+                <div className="fruit-selector">
+                    <label htmlFor="fruit-select">Select Fruit Type:</label>
+                    <select 
+                        id="fruit-select" 
+                        value={selectedFruit} 
+                        onChange={(e) => setSelectedFruit(e.target.value)}
+                        className="fruit-select"
+                    >
+                        <option value="apple">Apple</option>
+                        <option value="banana">Banana</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="orange">Orange</option>
+                        <option value="grapes">Grapes</option>
+                        <option value="pear">Pear</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="mango">Mango</option>
+                        <option value="papaya">Papaya</option>
+                        <option value="pineapple">Pineapple</option>
+                        <option value="avocado">Avocado</option>
+                        <option value="kiwi">Kiwi</option>
+                        <option value="watermelon">Watermelon</option>
+                        <option value="cantaloupe">Cantaloupe</option>
+                        <option value="peach">Peach</option>
+                        <option value="plum">Plum</option>
+                        <option value="pomegranate">Pomegranate</option>
+                        <option value="cherry">Cherry</option>
+                        <option value="lemon">Lemon</option>
+                        <option value="lime">Lime</option>
+                        <option value="guava">Guava</option>
+                        <option value="coconut">Coconut</option>
+                        <option value="lychee">Lychee</option>
+                        <option value="apricot">Apricot</option>
+                        <option value="fig">Fig</option>
+                    </select>
+                </div>
+
                 <button
                     onClick={handleOkClick}
                     className="btn btn-ok"
+                    disabled={loading}
                 >
-                    OK
+                    {loading ? 'Analyzing...' : 'OK'}
                 </button>
             </div>
         </section>

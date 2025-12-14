@@ -1,70 +1,241 @@
-# Getting Started with Create React App
+# IntelliFresh - AI-Powered Fruit Freshness Detection System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack application that uses machine learning and sensor data to analyze fruit freshness. The system combines image analysis with environmental sensor readings (MQ135, MQ3, DHT22) to provide accurate freshness assessments.
 
-## Available Scripts
+## 🏗️ Architecture
 
-In the project directory, you can run:
+```
+┌─────────────────┐         ┌──────────────────┐         ┌─────────────────┐
+│  React Frontend │ ──────> │  FastAPI Backend │ ──────> │  ML Model (TF)  │
+│   (Port 3000)   │ <────── │   (Port 8000)    │ <────── │  + Sensors Data │
+└─────────────────┘         └──────────────────┘         └─────────────────┘
+```
 
-### `npm start`
+## 📁 Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+u1/
+├── backend/
+│   ├── main.py              # FastAPI server
+│   ├── a1.py                # ML model & inference logic
+│   ├── requirements.txt     # Python dependencies
+│   └── data/                # Training data (optional)
+│       ├── images/
+│       └── labels_sensors.csv
+├── u1/                      # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Scanner.js   # Image upload component
+│   │   │   └── ...
+│   │   ├── pages/
+│   │   │   ├── Output.js    # Results display
+│   │   │   └── ...
+│   │   └── App.js
+│   └── package.json
+└── README.md
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Setup Instructions
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Python 3.8+** (for backend)
+- **Node.js 16+** and npm (for frontend)
+- **Git** (optional)
 
-### `npm run build`
+### Backend Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Navigate to backend directory:**
+   ```bash
+   cd backend
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Create a virtual environment (recommended):**
+   ```bash
+   python -m venv venv
+   
+   # Activate on Windows:
+   venv\Scripts\activate
+   
+   # Activate on macOS/Linux:
+   source venv/bin/activate
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Install Python dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### `npm run eject`
+4. **Start the FastAPI server:**
+   ```bash
+   python main.py
+   ```
+   
+   The server will start at: `http://localhost:8000`
+   
+   API documentation available at: `http://localhost:8000/docs`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Frontend Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. **Navigate to frontend directory:**
+   ```bash
+   cd u1
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. **Start the development server:**
+   ```bash
+   npm start
+   ```
+   
+   The app will open at: `http://localhost:3000`
 
-## Learn More
+## 🎯 Usage Flow
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. **Open the application** at `http://localhost:3000`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. **Navigate to Scanner page** (click "Scan" in the navigation)
 
-### Code Splitting
+3. **Select fruit type** from the dropdown menu (25 fruits supported)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. **Upload an image** of the fruit using the "Upload Image" button
 
-### Analyzing the Bundle Size
+5. **Click "OK"** to send the image to the backend for analysis
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+6. **View results** on the Output page:
+   - Sensor readings (MQ135, MQ3, Temperature, Humidity)
+   - Freshness classification (Fresh/Partial/Spoiled)
+   - Estimated shelf life
+   - AI model predictions (if model is trained)
 
-### Making a Progressive Web App
+## 🔬 Supported Fruits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The system supports 25 different fruits with specific thresholds for each:
 
-### Advanced Configuration
+- Apple, Banana, Tomato, Orange, Grapes
+- Pear, Strawberry, Mango, Papaya, Pineapple
+- Avocado, Kiwi, Watermelon, Cantaloupe, Peach
+- Plum, Pomegranate, Cherry, Lemon, Lime
+- Guava, Coconut, Lychee, Apricot, Fig
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📊 API Endpoints
 
-### Deployment
+### `POST /api/analyze`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Analyzes fruit freshness from uploaded image.
 
-### `npm run build` fails to minify
+**Request:**
+- `image`: Image file (multipart/form-data)
+- `fruit`: Fruit name (string)
+- `mq135`: MQ135 sensor reading (optional, float)
+- `mq3`: MQ3 sensor reading (optional, float)
+- `temperature`: Temperature in °C (optional, float)
+- `humidity`: Humidity percentage (optional, float)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Response:**
+```json
+{
+  "success": true,
+  "fruit": "apple",
+  "sensor_readings": {
+    "mq135": 102.4,
+    "mq3": 14.8,
+    "temperature": 24.1,
+    "humidity": 59
+  },
+  "final_category": "fresh",
+  "shelf_life_days": 10.0,
+  "descriptions": {
+    "mq135": "102.4 → Normal VOC level",
+    "mq3": "14.8 → Low ethanol emission",
+    "temperature": "24.1°C → Within ideal range",
+    "humidity": "59% → Optimal for storage",
+    "freshness": "FRESH",
+    "shelf_life": "10-12 days (under proper storage)"
+  }
+}
+```
+
+### `GET /api/fruits`
+
+Returns list of supported fruits.
+
+### `GET /`
+
+Health check endpoint.
+
+## 🧠 ML Model (Optional)
+
+The system can work in two modes:
+
+1. **Sensor-only mode** (default): Uses sensor thresholds for classification
+2. **ML-enhanced mode**: Combines CNN image analysis with sensor data
+
+### Training the Model
+
+If you have training data:
+
+```bash
+cd backend
+python a1.py --mode train --img_dir data/images --csv data/labels_sensors.csv
+```
+
+This will create:
+- `intellifresh_multibranch.h5` (trained model)
+- `label_encoder.joblib` (label encoder)
+- `sensor_scaler.joblib` (sensor scaler)
+
+## 🛠️ Technologies Used
+
+### Backend
+- **FastAPI**: Modern, fast web framework
+- **TensorFlow/Keras**: Deep learning framework
+- **OpenCV**: Image processing
+- **scikit-learn**: Data preprocessing
+- **Uvicorn**: ASGI server
+
+### Frontend
+- **React 19**: UI framework
+- **React Router**: Navigation
+- **CSS3**: Styling
+
+## 🐛 Troubleshooting
+
+### Backend not connecting
+- Ensure FastAPI server is running on port 8000
+- Check if port is not blocked by firewall
+- Verify CORS settings in `main.py`
+
+### Frontend CORS errors
+- Make sure backend is running before starting frontend
+- Check that backend URL in `Scanner.js` matches your setup
+
+### Model not loading
+- If model files don't exist, system will use sensor-only mode
+- Train model or ensure model files are in backend directory
+
+## 📝 Notes
+
+- If sensor values are not provided, the system generates realistic synthetic values based on fruit type
+- The system uses threshold-based classification even without a trained ML model
+- For production use, consider:
+  - Adding authentication
+  - Using environment variables for configuration
+  - Deploying with Docker
+  - Adding error logging and monitoring
+
+## 📄 License
+
+This project is for educational and research purposes.
+
+## 👥 Contributors
+
+IntelliFresh Development Team
+
+---
+
+**Happy Fruit Scanning! 🍎🍌🍊**
